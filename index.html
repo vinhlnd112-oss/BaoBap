@@ -199,20 +199,6 @@
     <span id="toast-msg">Đã gửi tâm nguyện lên cây Bao Báp!</span>
   </div>
 
-  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-    <div class="glass-panel rounded-3xl p-6 max-w-sm w-full shadow-2xl border border-rose-400/40 text-center">
-      <div class="w-12 h-12 mx-auto rounded-2xl bg-rose-500/20 border border-rose-500/30 flex items-center justify-center text-2xl mb-3">🧹</div>
-      <h3 class="text-lg font-bold text-theme-main mb-1">Xóa tất cả tâm nguyện?</h3>
-      <p class="text-xs text-theme-sub mb-5 leading-relaxed">
-        Tất cả đèn lồng trên cây và danh sách lời ước của lớp <strong>52.01.CNTT.B</strong> trên Google Sheets sẽ được làm mới hoàn toàn.
-      </p>
-      <div class="flex items-center justify-center gap-2.5">
-        <button onclick="closeClearModal()" class="flex-1 py-2.5 rounded-xl text-xs font-semibold border border-slate-400/40 text-theme-main hover:bg-white/10 transition cursor-pointer">Hủy bỏ</button>
-        <button onclick="confirmClearAll()" class="flex-1 py-2.5 rounded-xl text-xs font-bold bg-rose-500 hover:bg-rose-400 text-white shadow-lg shadow-rose-500/25 transition cursor-pointer">Xác nhận xóa</button>
-      </div>
-    </div>
-  </div>
-
   <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-8">
     <header class="flex flex-col md:flex-row items-center justify-between gap-4 mb-6">
       <div class="text-center md:text-left">
@@ -436,7 +422,6 @@
           <button onclick="setFilter('Tình cảm')" data-filter="Tình cảm" class="filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white/10 text-theme-main hover:bg-white/20 transition">Tình cảm</button>
           <button onclick="setFilter('Khác')" data-filter="Khác" class="filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-white/10 text-theme-main hover:bg-white/20 transition">Khác</button>
           <button onclick="loadWishes(true)" class="px-3 py-1.5 rounded-full text-xs font-medium bg-cyan-400/15 hover:bg-cyan-400/30 text-cyan-400 border border-cyan-400/30 transition cursor-pointer">🔄 Làm mới</button>
-          <button id="clear-all-btn" onclick="openClearModal()" class="ml-auto sm:ml-1 px-3 py-1.5 rounded-full text-xs font-medium bg-rose-500/15 hover:bg-rose-500/30 text-rose-400 border border-rose-500/30 transition hidden cursor-pointer">🗑️ Xóa tất cả</button>
         </div>
       </div>
 
@@ -681,8 +666,6 @@
 
     function renderWishWall() {
       const grid = document.getElementById('wish-wall-grid');
-      const clearBtn = document.getElementById('clear-all-btn');
-      if (clearBtn) clearBtn.classList.toggle('hidden', wishes.length === 0);
 
       if (wishes.length === 0) {
         grid.innerHTML = `
